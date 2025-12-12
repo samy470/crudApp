@@ -1,27 +1,27 @@
 const { log } = require('console');
 const fs = require('fs');
 
-const getUser = (req, res) => {
-    const id = Number(req.params.id);
-    console.log('Requested ID: ', id);
-    fs.readFile('./db.json', 'utf8', (err, data) => {
-        if (err) return res.status(500).send('Error reading database file');
-
-        const users = JSON.parse(data || '[]');
-
-        const username = req.query.username;
-        if (username) {
-            const user = users.find(u => u.username === username);
-            if (!user) return res.status(404).send('User not found');
-            return res.send(user);
-        }
-
-        if (!id) return res.send(users);
-
-        const user = users.find(u => u.id === id);
-        if (!user) return res.status(404).send('User not found');
-
-        res.send(user);
+const getAllUsers = async (req, res) => {
+    return new Promise((resolve, reject) => {
+        fs.readFile('db.json', 'utf-8', (err, data) => {
+            if (err) {
+                reject("error reading file");
+                return;
+            }
+            if (!data) {
+                reject("no products");
+                return;
+            }
+            
+            const db = JSON.parse(data).users;
+            let allData = [];
+            if (db.length > 0) {
+                 allData = db
+            }
+           
+            
+            resolve(allData);  
+        });
     });
 }
 
@@ -77,4 +77,4 @@ const removeUser = (req, res) => {
     })
 }
 
-module.exports = { addUser, getUser, updateUser, removeUser };
+module.exports = { addUser, getAllUsers, updateUser, removeUser };

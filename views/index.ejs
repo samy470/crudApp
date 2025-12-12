@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html>
+<body>
+    <h1>Use Your API</h1>
+
+    <div>
+  <h3>1. View All Users</h3>
+  
+  <% users.forEach(user => { %>
+    <div><%= user.username %></div>
+  <% }); %>
+</div>
+    <div>
+        <h3>2. Add User</h3>
+        <input id="username" placeholder="Enter username">
+        <button onclick="addUser()">Add User</button>
+    </div>
+
+    <div>
+        <h3>3. Update User</h3>
+        <input id="updateId" placeholder="User ID">
+        <input id="updateName" placeholder="New username">
+        <button onclick="updateUser()">Update User</button>
+    </div>
+
+    <div>
+        <h3>4. Delete User</h3>
+        <input id="deleteId" placeholder="User ID to delete">
+        <button onclick="deleteUser()">Delete User</button>
+    </div>
+
+    <div id="result"></div>
+
+    <script>
+        const baseUrl = 'http://localhost:3000';
+
+        function getUsers() {
+  fetch('/users')
+    // .then(res => res.json())
+    .then(users => {
+      console.log("users from index.ejs: ", users)
+      document.getElementById('users').innerHTML = 
+        users.map(u => `<div>${u.username}</div>`).join('');
+    });
+}
+        function addUser() {
+            const username = document.getElementById('username').value;
+            fetch(baseUrl + '/users', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username: username})
+            }).then(r => r.text())
+              .then(msg => alert(msg));
+        }
+
+        function updateUser() {
+            const id = document.getElementById('updateId').value;
+            const username = document.getElementById('updateName').value;
+            fetch(baseUrl + '/users/' + id, {
+                method: 'PUT',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({username: username})
+            }).then(r => r.text())
+              .then(msg => alert(msg));
+        }
+
+        function deleteUser() {
+            const id = document.getElementById('deleteId').value;
+            fetch(baseUrl + '/users/' + id, {
+                method: 'DELETE'
+            }).then(r => r.text())
+              .then(msg => alert(msg));
+        }
+    </script>
+</body>
+</html>
