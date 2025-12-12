@@ -4,7 +4,7 @@ const userService = require('../service/userService');
 
 const app = express();
 
-app.get('/users', (req, res) => {
+app.get('/', (req, res) => {
     userService.getAllUsers(req, res).then((users) => {
         console.log("users from controller: ", users);
         res.render("index", {users: users})

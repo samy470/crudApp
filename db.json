@@ -1,44 +1,48 @@
-{"users": [
-  {
-    "username": "samy"
-  },
-  {
-    "id": null,
-    "username": "sa"
-  },
-  {
-    "id": 1,
-    "username": "sa"
-  },
-  {
-    "id": 2,
-    "username": "d"
-  },
-  {
-    "id": 3,
-    "username": "asdf",
-    "password": "asdf"
-  },
-  {
-    "id": 4,
-    "username": "asdf",
-    "password": "asdf"
-  },
-  {
-    "id": 5,
-    "username": "asdf",
-    "password": "safd"
-  },
-  {
-    "id": 6,
-    "username": "asdf"
-  },
-  {
-    "id": 7,
-    "username": "asdf"
-  },
-  {
-    "id": 8,
-    "username": "smay"
-  }
-]}
+{
+  "users": [
+    {
+      "id": 1,
+      "username": "sa"
+    },
+    {
+      "id": 2,
+      "username": "d"
+    },
+    {
+      "id": 3,
+      "username": "asdf",
+      "password": "asdf"
+    },
+    {
+      "id": 4,
+      "username": "asdf",
+      "password": "asdf"
+    },
+    {
+      "id": 5,
+      "username": "asdf",
+      "password": "safd"
+    },
+    {
+      "id": 6,
+      "username": "asdf"
+    },
+    {
+      "id": 7,
+      "username": "asdf"
+    },
+    {
+      "id": 8,
+      "username": "smay"
+    },
+    {
+      "id": 9,
+      "username": "bilel"
+    },
+    {
+      "id": 10,
+      "username": "bily",
+      "password": "123"
+    }
+  ]
+}

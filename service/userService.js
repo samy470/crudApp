@@ -26,24 +26,33 @@ const getAllUsers = async (req, res) => {
 }
 
 const addUser = (req, res) => {
-    fs.readFile('db.json', 'utf8', (err, data) => {
-        let users = [];
-        if (data.trim() !== '') users = JSON.parse(data);
-
-        const newId = users.length > 0 ? users[users.length - 1].id + 1 : 1;
-        const newUser = { id: newId, ...req.body };
-
-        users.push(newUser);
-
-        fs.writeFile('db.json', JSON.stringify(users, null, 2), 'utf8', (err) => {
-            if (err) {
-                res.status(500).send('Error writing to database file');
-                return;
+    const {username, password} = req.body;
+        fs.readFile('db.json','utf-8',(err,data)=>{
+            
+            if (err){
+                return res.status(500).json({message : "error reading file"})
             }
-            res.send('Database updated successfully');
-        });
-    });
-}
+            if (!data){
+                return res.status(500).json({message : "no products"})
+            }
+            db = JSON.parse(data)
+            db.users.forEach(user => { 
+                console.log("this is the data: ", user)
+                if (user.username === username){
+                    return res.status(400).json({message:"product already exists"});
+                }
+            });
+            const newUsers = {
+                id : parseInt(db.users[db.users.length-1].id) +1,
+                username, password
+            }
+            db.users.push(newUsers);
+            fs.writeFile('db.json', JSON.stringify(db,null,2),(err)=>{
+                if (err){
+                    return res.status(500).json({message : "error writing file"})
+                }
+                return res.status(201).json({message:"product added"})
+})})}
 
 const updateUser = (req, res) => {
     console.log('Update Request Body: ', req.params);
