@@ -6,7 +6,6 @@ const app = express();
 
 app.get('/', (req, res) => {
     userService.getAllUsers(req, res).then((users) => {
-        console.log("users from controller: ", users);
         res.render("index", {users: users})
     })
 });
@@ -18,7 +17,6 @@ app.get('/users/:id', (req, res) => {
 
 app.post('/users', express.json(), (req, res) => {
     userService.addUser(req, res);
-    res.redirect('/');
 });
 
 app.put('/users/:id', express.json(), (req, res) => {

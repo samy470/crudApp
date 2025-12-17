@@ -5,11 +5,13 @@
   <h1>Use Your API</h1>
 
   <div>
-  <h3>1. View All Users</h3>
-  <% users.forEach(u => { %>
-                <div><%= u.id %>: <%= u.username %></div>
-            <% }) %>
-</div>
+    <h3>1. View All Users</h3>
+    <% users.forEach(u=> { %>
+      <div>
+        <%= u.id %>: <%= u.username %>
+      </div>
+      <% }) %>
+  </div>
 
   <div>
     <h3>2. Add User</h3>
@@ -50,8 +52,16 @@
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: username })
-      }).then(r => r.text())
-        .then(msg => alert(msg));
+      }).then(response => response.json())  
+        .then(data => {
+          alert(data.message);  
+          if (data.message && data.message.includes("added")) {
+            location.reload();  
+          }
+        })
+        .catch(error => {
+          alert('Error: ' + error);
+        });
     }
 
     function updateUser() {
@@ -62,7 +72,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ username: username })
       }).then(r => r.text())
-        .then(msg => alert(msg));
+        .then(del => location.reload())
     }
 
     function deleteUser() {
@@ -70,7 +80,7 @@
       fetch(baseUrl + '/users/' + id, {
         method: 'DELETE'
       }).then(r => r.text())
-        .then(msg => alert(msg));
+        .then(del => location.reload())
     }
   </script>
 </body>
